@@ -1,0 +1,484 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Elizabeth Adongo's professional GIS, Remote Sensing and Geospatial Technology portfolio.">
+  <title>Elizabeth Adongo | Geospatial Portfolio</title>
+
+  <style>
+    :root {
+      --navy: #142c3c;
+      --teal: #27877d;
+      --green: #b9d4c8;
+      --light: #f4f7f5;
+      --white: #ffffff;
+      --text: #263b45;
+      --muted: #6c7d83;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    nav {
+      background: var(--navy);
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .logo {
+      color: white;
+      font-size: 19px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    nav a {
+      color: #e4eeec;
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    nav a:hover {
+      color: #78c6b6;
+    }
+
+    .hero {
+      background:
+        radial-gradient(circle at 80% 30%, #28645e 0%, transparent 35%),
+        linear-gradient(120deg, #142c3c, #1d494b);
+      color: white;
+      padding: 110px 10%;
+      min-height: 490px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      max-width: 760px;
+    }
+
+    .eyebrow {
+      color: #9bd4c4;
+      font-size: 13px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.12;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 span {
+      color: #8bd1bd;
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: #d8e5e3;
+      font-size: 17px;
+      margin-bottom: 30px;
+    }
+
+    .button {
+      display: inline-block;
+      padding: 12px 23px;
+      background: var(--teal);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .button:hover {
+      background: #319b8e;
+    }
+
+    section {
+      padding: 75px 9%;
+    }
+
+    .section-title {
+      font-size: 30px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      max-width: 720px;
+      margin-bottom: 35px;
+    }
+
+    .about {
+      background: white;
+    }
+
+    .about-content {
+      max-width: 850px;
+    }
+
+    .projects {
+      background: var(--light);
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 9px;
+      padding: 27px;
+      border: 1px solid #e1e9e5;
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px #142c3c12;
+    }
+
+    .project-number {
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .project-card h3 {
+      color: var(--navy);
+      margin: 12px 0;
+      font-size: 20px;
+    }
+
+    .project-card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 17px;
+      font-size: 11px;
+      color: #24776c;
+      background: #e4f2ec;
+      padding: 5px 10px;
+      border-radius: 20px;
+    }
+
+    .skills {
+      background: white;
+    }
+
+    .skill-group {
+      margin-bottom: 25px;
+    }
+
+    .skill-group h3 {
+      font-size: 17px;
+      color: var(--navy);
+      margin-bottom: 12px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      background: #eaf1ee;
+      color: #245b54;
+      padding: 9px 15px;
+      border-radius: 5px;
+      font-size: 13px;
+    }
+
+    .education {
+      background: #edf3f0;
+    }
+
+    .education-card {
+      background: white;
+      padding: 27px;
+      border-left: 4px solid var(--teal);
+      max-width: 750px;
+      border-radius: 5px;
+    }
+
+    .contact {
+      background: var(--navy);
+      color: white;
+      text-align: center;
+    }
+
+    .contact h2 {
+      color: white;
+    }
+
+    .contact p {
+      color: #d0dedc;
+      margin: 15px auto 25px;
+      max-width: 600px;
+    }
+
+    footer {
+      background: #102330;
+      text-align: center;
+      padding: 20px;
+      color: #aabbb9;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      nav {
+        padding: 16px 5%;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 13px;
+      }
+
+      .hero {
+        padding: 75px 7%;
+      }
+
+      section {
+        padding: 55px 7%;
+      }
+
+      .project-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="logo">ELIZABETH ADONGO</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero" id="home">
+    <div class="hero-content">
+      <div class="eyebrow">GIS • REMOTE SENSING • EARTH OBSERVATION</div>
+      <h1>Mapping the world.<br><span>Understanding space.</span></h1>
+      <p>
+        I am Elizabeth Adongo, a Geographical and Earth
+        Observation Systems student interested in applying
+        geospatial technologies to environmental management,
+        spatial analysis and geographical problem-solving.
+      </p>
+      <a href="#projects" class="button">Explore My Projects</a>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <div class="about-content">
+      <h2 class="section-title">About Me</h2>
+      <p class="section-intro">
+        Geographical knowledge meets geospatial technology.
+      </p>
+      <p>
+        I am pursuing a Bachelor of Geographical and Earth
+        Observation Systems at Kyambogo University, Uganda.
+        My academic and practical experience covers Geographic
+        Information Systems, remote sensing, cartography,
+        spatial data management and environmental applications.
+      </p>
+      <br>
+      <p>
+        I have worked with desktop GIS software, spatial
+        databases, mobile data collection tools and web-based
+        geospatial applications. I am particularly interested
+        in environmental monitoring, natural resource
+        management and the development of practical
+        geospatial decision-support solutions.
+      </p>
+    </div>
+  </section>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title">Selected Projects</h2>
+    <p class="section-intro">
+      A selection of academic and practical work demonstrating
+      my engagement with geospatial technologies and
+      geographical research.
+    </p>
+
+    <div class="project-grid">
+
+      <article class="project-card">
+        <div class="project-number">PROJECT 01</div>
+        <h3>Cooling the City, Holding the Rains</h3>
+        <p>
+          GIS-based planning of an integrated blue-green
+          infrastructure network in Kampala, Uganda.
+          The project applied spatial modelling and
+          environmental analysis to identify intervention
+          priorities for urban cooling, stormwater management
+          and biodiversity conservation. It also included
+          a Streamlit decision-support dashboard.
+        </p>
+        <span class="status">Completed</span>
+      </article>
+
+      <article class="project-card">
+        <div class="project-number">PROJECT 02</div>
+        <h3>Uganda Demographic Mapping</h3>
+        <p>
+          Application of GIS in demographic analysis,
+          including thematic mapping and spatial
+          representation of population indicators such as
+          dependency ratios and sex ratios.
+        </p>
+        <span class="status">Academic coursework</span>
+      </article>
+
+      <article class="project-card">
+        <div class="project-number">PROJECT 03</div>
+        <h3>Murchison Falls–Albert Delta Wetland Research</h3>
+        <p>
+          Research proposal investigating wetland
+          degradation severity and its spatial relationship
+          with anthropogenic pressures using GIS and
+          remote sensing techniques.
+        </p>
+        <span class="status">Research proposal</span>
+      </article>
+
+      <article class="project-card">
+        <div class="project-number">PROJECT 04</div>
+        <h3>Spatial Database Development</h3>
+        <p>
+          Relational database design and management using
+          PostgreSQL, including database tables, relationships,
+          SQL operations and data integrity constraints.
+        </p>
+        <span class="status">Academic coursework</span>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2 class="section-title">Technical Skills</h2>
+    <p class="section-intro">
+      Geospatial software and tools I have used in academic
+      and practical work.
+    </p>
+
+    <div class="skill-group">
+      <h3>Desktop GIS</h3>
+      <div class="tags">
+        <span class="tag">QGIS</span>
+        <span class="tag">ArcGIS Desktop / ArcMap</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Spatial Database Management</h3>
+      <div class="tags">
+        <span class="tag">PostgreSQL</span>
+        <span class="tag">PostGIS</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Web GIS and Visualisation</h3>
+      <div class="tags">
+        <span class="tag">Streamlit</span>
+        <span class="tag">Leaflet</span>
+        <span class="tag">OpenLayers</span>
+      </div>
+    </div>
+
+    <div class="skill-group">
+      <h3>Field Data Collection and Mobile GIS</h3>
+      <div class="tags">
+        <span class="tag">GPS Field Data Collection</span>
+        <span class="tag">KoboToolbox</span>
+        <span class="tag">QField</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="education" id="education">
+    <h2 class="section-title">Academic Background</h2>
+    <div class="education-card">
+      <h3>Bachelor of Geographical and Earth Observation Systems</h3>
+      <p><strong>Kyambogo University</strong></p>
+      <p>Uganda</p>
+      <br>
+      <p>
+        Relevant academic areas include Geographic Information
+        Systems, Remote Sensing, Satellite Image Processing,
+        Cartography, Spatial Data Management, Geostatistics,
+        Hydrology, Environmental Management, Climatology,
+        Population Geography and Web Mapping.
+      </p>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2 class="section-title">Let's Connect</h2>
+    <p>
+      I welcome opportunities for geospatial collaboration,
+      professional development, research and practical
+      GIS applications.
+    </p>
+    <a href="https://github.com/elizadongo-gis"
+       class="button" target="_blank">
+       Visit My GitHub
+    </a>
+  </section>
+
+  <footer>
+    © 2026 Elizabeth Adongo | Geospatial Portfolio
+  </footer>
+
+</body>
+</html>
