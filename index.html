@@ -1,302 +1,1344 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="GIS and geospatial portfolio of Elizabeth Adongo, featuring spatial analysis, mapping, GPS, environmental projects and geographical research.">
-<meta name="theme-color" content="#071c2b">
-<title>Elizabeth Adongo | GIS & Geospatial Portfolio</title>
-<style>
-:root{--ink:#102432;--muted:#60717b;--deep:#071c2b;--deep2:#0b2a3a;--teal:#16c7bd;--mint:#8ce9dc;--paper:#f4f7f6;--white:#fff;--line:#dce6e4;--shadow:0 16px 45px rgba(5,28,40,.12)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
-a{color:inherit;text-decoration:none}
-.container{width:min(1160px,calc(100% - 44px));margin:auto}
-.topbar{position:sticky;top:0;z-index:20;background:rgba(5,24,37,.96);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.09)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.brand{display:flex;align-items:center;gap:12px;color:#fff;font-weight:750}
-.brand-mark{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,var(--teal),#147d89);display:grid;place-items:center;color:#052533;font-size:22px}
-.brand small{display:block;color:#a9c1c9;font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase}
-.navlinks{display:flex;align-items:center;gap:25px;color:#d8e5e8;font-size:13px;font-weight:600}
-.navlinks a:hover{color:var(--mint)}
-.nav-cta{padding:10px 17px;border:1px solid rgba(22,199,189,.55);border-radius:999px;color:var(--mint)}
-.menu{display:none;background:none;border:1px solid #49616d;color:white;border-radius:9px;padding:8px 11px;font-size:20px;cursor:pointer}
-.hero{position:relative;min-height:570px;color:#fff;display:flex;align-items:center;overflow:hidden;background:#092536 url('assets/gis-hero.png') center 48%/cover no-repeat}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,22,35,.94),rgba(4,25,37,.28))}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,22,35,.45),transparent 45%);pointer-events:none}
-.hero-content{position:relative;z-index:1;padding:90px 0 82px;max-width:690px}
-.eyebrow{color:var(--mint);font-size:12px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
-.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.04;letter-spacing:-.045em;margin:18px 0}
-.hero h1 span{color:var(--mint)}
-.hero-lead{font-size:18px;color:#e1edef;max-width:620px;margin:0 0 28px}
-.hero-tags{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 32px}
-.hero-tags span{font-size:11px;padding:7px 11px;border:1px solid rgba(194,239,234,.35);border-radius:999px;background:rgba(5,29,42,.35);color:#e4f4f2}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:9px;padding:12px 19px;border-radius:9px;font-weight:750;font-size:13px;transition:.2s}
-.btn-primary{background:var(--teal);color:#042531}
-.btn-primary:hover{background:#7be4d8;transform:translateY(-2px)}
-.btn-outline{border:1px solid rgba(255,255,255,.45);color:#fff}
-.btn-outline:hover{background:rgba(255,255,255,.12)}
-.cap-strip{background:#fff;border-bottom:1px solid var(--line)}
-.cap-grid{display:grid;grid-template-columns:repeat(5,1fr)}
-.cap{padding:20px 14px;text-align:center;border-right:1px solid var(--line);font-size:12px;font-weight:700;color:#35505c}
-.cap:last-child{border:0}
-.cap b{display:block;color:#0b8e89;font-size:20px;margin-bottom:3px}
-section{padding:82px 0}
-.section-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.19em;color:#078e88;font-weight:800}
-.section-title{font-size:clamp(29px,4vw,42px);line-height:1.15;letter-spacing:-.035em;margin:8px 0 12px;color:var(--deep)}
-.section-intro{max-width:700px;color:var(--muted);margin:0}
-.section-head{margin-bottom:32px}
-.about-grid{display:grid;grid-template-columns:1fr 1.25fr;gap:52px;align-items:center}
-.about-panel{background:linear-gradient(145deg,#0a2a3b,#0e4550);color:#fff;border-radius:20px;padding:34px;min-height:260px;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.about-panel strong{font-size:35px;display:block;color:var(--mint);line-height:1.1}
-.about-panel p{max-width:330px;color:#d3e4e6;font-size:14px}
-.about-copy p{color:#52656f}
-.about-copy p:first-child{font-size:17px;color:#233d49}
-.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
-.fact{padding:13px 15px;background:#fff;border:1px solid var(--line);border-radius:10px;font-size:12px;color:#52656f}
-.fact b{display:block;color:#163746;font-size:13px;margin-bottom:3px}
-.projects{background:#eaf1ef}
-.project-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.project-card{background:#fff;border:1px solid #dce7e4;border-radius:15px;overflow:hidden;box-shadow:0 8px 22px rgba(7,36,49,.055);transition:.22s;display:flex;flex-direction:column}
-.project-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.project-image{height:205px;background:#e5eeeb;overflow:hidden}
-.project-image img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .3s}
-.project-card:hover .project-image img{transform:scale(1.025)}
-.project-image.cover img{object-fit:cover}
-.project-body{padding:18px 19px 20px;display:flex;flex-direction:column;flex:1}
-.project-type{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#078e88;font-weight:800}
-.project-body h3{font-size:17px;line-height:1.3;margin:7px 0;color:#102e3b}
-.project-body p{font-size:12px;color:#60717b;margin:0 0 13px}
-.project-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;color:#526872;font-size:11px;flex-wrap:wrap}
-.status{border-radius:999px;background:#e4f6f2;color:#087e78;padding:5px 9px;font-weight:750}
-.status-proposal{background:#fff2dc;color:#986017}
-.gallery{background:#fff}
-.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.gallery-item{background:#fbfdfc;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:.2s}
-.gallery-item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.gallery-image{width:100%;height:235px;background:#edf2f0;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:8px}
-.gallery-image img{width:100%;height:100%;object-fit:contain;display:block}
-.gallery-caption{padding:16px 18px 19px}
-.gallery-caption .num{font-size:10px;color:#078e88;font-weight:850;letter-spacing:.15em}
-.gallery-caption h3{margin:6px 0 5px;font-size:15px}
-.gallery-caption p{margin:0;color:#687983;font-size:12px}
-.note{margin-top:20px;padding:14px 17px;border-left:3px solid var(--teal);background:#eef8f6;color:#536b73;font-size:12px}
-.image-not-found{object-fit:contain;background:#edf2f0}
-.skills{background:#082334;color:#fff}
-.skills .section-title{color:#fff}
-.skills .section-intro{color:#b6cbd0}
-.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:30px}
-.skill{padding:19px;border:1px solid rgba(193,231,227,.16);background:rgba(255,255,255,.045);border-radius:12px}
-.skill b{display:block;color:var(--mint);font-size:13px;margin-bottom:5px}
-.skill span{font-size:12px;color:#c5d5d8}
-.tools-line{margin-top:25px;color:#b8cbd0;font-size:12px}
-.tools-line strong{color:#fff}
-.research{background:#eaf1ef}
-.research-box{display:grid;grid-template-columns:1.3fr .7fr;gap:25px;align-items:center;background:linear-gradient(120deg,#0a2c3d,#0b5657);border-radius:20px;padding:34px 38px;color:#fff}
-.research-box h3{font-size:25px;line-height:1.2;margin:9px 0 12px}
-.research-box p{color:#d0e2e2;font-size:13px;max-width:680px}
-.research-box .section-kicker{color:var(--mint)}
-.research-side{border-left:1px solid rgba(255,255,255,.25);padding-left:25px;color:#cce1df;font-size:13px}
-.research-side b{display:block;color:var(--mint);font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
-.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.contact-card{background:#fff;border:1px solid var(--line);padding:25px;border-radius:14px}
-.contact-card h3{margin:0 0 8px}
-.contact-card p{color:#657780;font-size:13px}
-.contact-card p a{color:#086e6b;font-weight:700;overflow-wrap:anywhere}
-.contact-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-.contact-links a{padding:10px 14px;border-radius:8px;background:#e8f5f2;color:#086e6b;font-size:12px;font-weight:800}
-.contact-links a:hover{background:#d1efea}
-.footer{background:#051925;color:#b4c7cd;padding:24px 0;font-size:11px}
-.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.footer strong{color:#fff}
-@media(max-width:900px){.navlinks{gap:14px}.project-grid,.gallery-grid{grid-template-columns:repeat(2,1fr)}.skill-grid{grid-template-columns:repeat(2,1fr)}.about-grid{gap:25px}}
-@media(max-width:680px){
-.container{width:min(100% - 30px,1160px)}
-.nav{min-height:68px}
-.brand{font-size:14px}
-.brand-mark{width:37px;height:37px}
-.menu{display:block}
-.navlinks{display:none;position:absolute;left:0;right:0;top:68px;background:#071c2b;padding:16px 22px 22px;flex-direction:column;align-items:flex-start;border-top:1px solid #29424d}
-.navlinks.open{display:flex}
-.hero{min-height:570px;background-position:56% center}
-.hero-content{padding:75px 0}
-.hero-lead{font-size:15px}
-.cap-grid{grid-template-columns:repeat(2,1fr)}
-.cap{border-bottom:1px solid var(--line)}
-.cap:nth-child(2n){border-right:0}
-.cap:last-child{grid-column:1/-1}
-section{padding:62px 0}
-.about-grid,.research-box,.contact-grid{grid-template-columns:1fr}
-.project-grid,.gallery-grid{grid-template-columns:1fr}
-.project-image{height:220px}
-.gallery-image{height:250px}
-.skill-grid{grid-template-columns:1fr 1fr}
-.research-box{padding:26px}
-.research-side{border-left:0;border-top:1px solid rgba(255,255,255,.25);padding:18px 0 0}
-.facts{grid-template-columns:1fr 1fr}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GIS and geospatial portfolio of Elizabeth Adongo, featuring spatial analysis, mapping, GPS, environmental projects and geographical research.">
+  <meta name="theme-color" content="#071c2b">
+  <title>Elizabeth Adongo | GIS & Geospatial Portfolio</title>
+
+  <style>
+    :root {
+      --ink:#102432;
+      --muted:#60717b;
+      --deep:#071c2b;
+      --deep2:#0b2a3a;
+      --teal:#16c7bd;
+      --mint:#8ce9dc;
+      --paper:#f4f7f6;
+      --white:#fff;
+      --line:#dce6e4;
+      --shadow:0 16px 45px rgba(5,28,40,.12);
+    }
+
+    * { box-sizing:border-box; }
+
+    html {
+      scroll-behavior:smooth;
+      scroll-padding-top:86px;
+    }
+
+    body {
+      margin:0;
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+      color:var(--ink);
+      background:var(--paper);
+      line-height:1.6;
+    }
+
+    a { color:inherit; text-decoration:none; }
+
+    .container {
+      width:min(1160px,calc(100% - 44px));
+      margin:auto;
+    }
+
+    /* NAVIGATION */
+
+    .topbar {
+      position:sticky;
+      top:0;
+      z-index:20;
+      background:rgba(5,24,37,.96);
+      backdrop-filter:blur(14px);
+      border-bottom:1px solid rgba(255,255,255,.09);
+    }
+
+    .nav {
+      min-height:76px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#fff;
+      font-weight:750;
+    }
+
+    .brand-mark {
+      width:42px;
+      height:42px;
+      border-radius:13px;
+      background:linear-gradient(135deg,var(--teal),#147d89);
+      display:grid;
+      place-items:center;
+      color:#052533;
+      font-size:22px;
+    }
+
+    .brand small {
+      display:block;
+      color:#a9c1c9;
+      font-size:11px;
+      font-weight:500;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+    }
+
+    .navlinks {
+      display:flex;
+      align-items:center;
+      gap:25px;
+      color:#d8e5e8;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .navlinks a:hover { color:var(--mint); }
+
+    .nav-cta {
+      padding:10px 17px;
+      border:1px solid rgba(22,199,189,.55);
+      border-radius:999px;
+      color:var(--mint);
+    }
+
+    .menu {
+      display:none;
+      background:none;
+      border:1px solid #49616d;
+      color:white;
+      border-radius:9px;
+      padding:8px 11px;
+      font-size:20px;
+      cursor:pointer;
+    }
+
+    /* HERO */
+
+    .hero {
+      position:relative;
+      min-height:570px;
+      color:#fff;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+      background:#092536 url('assets/gis-hero.png') center 48%/cover no-repeat;
+    }
+
+    .hero:before {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(90deg,rgba(4,22,35,.94),rgba(4,25,37,.28));
+    }
+
+    .hero:after {
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(0deg,rgba(4,22,35,.45),transparent 45%);
+      pointer-events:none;
+    }
+
+    .hero-content {
+      position:relative;
+      z-index:1;
+      padding:90px 0 82px;
+      max-width:690px;
+    }
+
+    .eyebrow {
+      color:var(--mint);
+      font-size:12px;
+      font-weight:750;
+      letter-spacing:.2em;
+      text-transform:uppercase;
+    }
+
+    .hero h1 {
+      font-size:clamp(42px,6vw,72px);
+      line-height:1.04;
+      letter-spacing:-.045em;
+      margin:18px 0;
+    }
+
+    .hero h1 span { color:var(--mint); }
+
+    .hero-lead {
+      font-size:18px;
+      color:#e1edef;
+      max-width:620px;
+      margin:0 0 28px;
+    }
+
+    .hero-tags {
+      display:flex;
+      gap:9px;
+      flex-wrap:wrap;
+      margin:0 0 32px;
+    }
+
+    .hero-tags span {
+      font-size:11px;
+      padding:7px 11px;
+      border:1px solid rgba(194,239,234,.35);
+      border-radius:999px;
+      background:rgba(5,29,42,.35);
+      color:#e4f4f2;
+    }
+
+    .actions {
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .btn {
+      display:inline-flex;
+      align-items:center;
+      gap:9px;
+      padding:12px 19px;
+      border-radius:9px;
+      font-weight:750;
+      font-size:13px;
+      transition:.2s;
+    }
+
+    .btn-primary {
+      background:var(--teal);
+      color:#042531;
+    }
+
+    .btn-primary:hover {
+      background:#7be4d8;
+      transform:translateY(-2px);
+    }
+
+    .btn-outline {
+      border:1px solid rgba(255,255,255,.45);
+      color:#fff;
+    }
+
+    .btn-outline:hover { background:rgba(255,255,255,.12); }
+
+    /* CAPABILITIES */
+
+    .cap-strip {
+      background:#fff;
+      border-bottom:1px solid var(--line);
+    }
+
+    .cap-grid {
+      display:grid;
+      grid-template-columns:repeat(5,1fr);
+    }
+
+    .cap {
+      padding:20px 14px;
+      text-align:center;
+      border-right:1px solid var(--line);
+      font-size:12px;
+      font-weight:700;
+      color:#35505c;
+    }
+
+    .cap:last-child { border:0; }
+
+    .cap b {
+      display:block;
+      color:#0b8e89;
+      font-size:20px;
+      margin-bottom:3px;
+    }
+
+    /* GENERAL SECTIONS */
+
+    section { padding:82px 0; }
+
+    .section-kicker {
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.19em;
+      color:#078e88;
+      font-weight:800;
+    }
+
+    .section-title {
+      font-size:clamp(29px,4vw,42px);
+      line-height:1.15;
+      letter-spacing:-.035em;
+      margin:8px 0 12px;
+      color:var(--deep);
+    }
+
+    .section-intro {
+      max-width:700px;
+      color:var(--muted);
+      margin:0;
+    }
+
+    .section-head { margin-bottom:32px; }
+
+    /* ABOUT */
+
+    .about-grid {
+      display:grid;
+      grid-template-columns:1fr 1.25fr;
+      gap:52px;
+      align-items:center;
+    }
+
+    .about-panel {
+      background:linear-gradient(145deg,#0a2a3b,#0e4550);
+      color:#fff;
+      border-radius:20px;
+      padding:34px;
+      min-height:260px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .about-panel strong {
+      font-size:35px;
+      display:block;
+      color:var(--mint);
+      line-height:1.1;
+    }
+
+    .about-panel p {
+      max-width:330px;
+      color:#d3e4e6;
+      font-size:14px;
+    }
+
+    .about-copy p { color:#52656f; }
+
+    .about-copy p:first-child {
+      font-size:17px;
+      color:#233d49;
+    }
+
+    .facts {
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:12px;
+      margin-top:22px;
+    }
+
+    .fact {
+      padding:13px 15px;
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius:10px;
+      font-size:12px;
+      color:#52656f;
+    }
+
+    .fact b {
+      display:block;
+      color:#163746;
+      font-size:13px;
+      margin-bottom:3px;
+    }
+
+    /* PROJECT CARDS */
+
+    .projects { background:#eaf1ef; }
+
+    .project-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .project-card {
+      background:#fff;
+      border:1px solid #dce7e4;
+      border-radius:15px;
+      overflow:hidden;
+      box-shadow:0 8px 22px rgba(7,36,49,.055);
+      transition:.22s;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .project-card:hover {
+      transform:translateY(-5px);
+      box-shadow:var(--shadow);
+    }
+
+    .project-image {
+      height:205px;
+      background:#e5eeeb;
+      overflow:hidden;
+    }
+
+    .project-image img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+      transition:transform .3s;
+    }
+
+    .project-card:hover .project-image img {
+      transform:scale(1.025);
+    }
+
+    .project-image.cover img { object-fit:cover; }
+
+    .project-body {
+      padding:18px 19px 20px;
+      display:flex;
+      flex-direction:column;
+      flex:1;
+    }
+
+    .project-type {
+      font-size:10px;
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      color:#078e88;
+      font-weight:800;
+    }
+
+    .project-body h3 {
+      font-size:17px;
+      line-height:1.3;
+      margin:7px 0;
+      color:#102e3b;
+    }
+
+    .project-body p {
+      font-size:12px;
+      color:#60717b;
+      margin:0 0 13px;
+    }
+
+    .project-foot {
+      margin-top:auto;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      color:#526872;
+      font-size:11px;
+      flex-wrap:wrap;
+    }
+
+    .status {
+      border-radius:999px;
+      background:#e4f6f2;
+      color:#087e78;
+      padding:5px 9px;
+      font-weight:750;
+    }
+
+    .status-proposal {
+      background:#fff2dc;
+      color:#986017;
+    }
+
+    /* DASHBOARD LINK */
+
+    .dashboard-link {
+      display:inline-block;
+      margin:5px 0 15px;
+      padding:9px 13px;
+      background:#e4f6f2;
+      color:#087e78;
+      border-radius:8px;
+      font-size:12px;
+      font-weight:800;
+      width:fit-content;
+      transition:.2s;
+    }
+
+    .dashboard-link:hover {
+      background:#c9eee7;
+      transform:translateY(-2px);
+    }
+
+    /* MAP GALLERY */
+
+    .gallery { background:#fff; }
+
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .gallery-item {
+      background:#fbfdfc;
+      border:1px solid var(--line);
+      border-radius:13px;
+      overflow:hidden;
+      transition:.2s;
+    }
+
+    .gallery-item:hover {
+      transform:translateY(-4px);
+      box-shadow:var(--shadow);
+    }
+
+    .gallery-image {
+      width:100%;
+      height:235px;
+      background:#edf2f0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      padding:8px;
+    }
+
+    .gallery-image img {
+      width:100%;
+      height:100%;
+      object-fit:contain;
+      display:block;
+    }
+
+    .gallery-caption { padding:16px 18px 19px; }
+
+    .gallery-caption .num {
+      font-size:10px;
+      color:#078e88;
+      font-weight:850;
+      letter-spacing:.15em;
+    }
+
+    .gallery-caption h3 {
+      margin:6px 0 5px;
+      font-size:15px;
+    }
+
+    .gallery-caption p {
+      margin:0;
+      color:#687983;
+      font-size:12px;
+    }
+
+    .note {
+      margin-top:20px;
+      padding:14px 17px;
+      border-left:3px solid var(--teal);
+      background:#eef8f6;
+      color:#536b73;
+      font-size:12px;
+    }
+
+    .image-not-found {
+      object-fit:contain;
+      background:#edf2f0;
+    }
+
+    /* SKILLS */
+
+    .skills {
+      background:#082334;
+      color:#fff;
+    }
+
+    .skills .section-title { color:#fff; }
+    .skills .section-intro { color:#b6cbd0; }
+
+    .skill-grid {
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:13px;
+      margin-top:30px;
+    }
+
+    .skill {
+      padding:19px;
+      border:1px solid rgba(193,231,227,.16);
+      background:rgba(255,255,255,.045);
+      border-radius:12px;
+    }
+
+    .skill b {
+      display:block;
+      color:var(--mint);
+      font-size:13px;
+      margin-bottom:5px;
+    }
+
+    .skill span {
+      font-size:12px;
+      color:#c5d5d8;
+    }
+
+    .tools-line {
+      margin-top:25px;
+      color:#b8cbd0;
+      font-size:12px;
+    }
+
+    .tools-line strong { color:#fff; }
+
+    /* RESEARCH */
+
+    .research { background:#eaf1ef; }
+
+    .research-box {
+      display:grid;
+      grid-template-columns:1.3fr .7fr;
+      gap:25px;
+      align-items:center;
+      background:linear-gradient(120deg,#0a2c3d,#0b5657);
+      border-radius:20px;
+      padding:34px 38px;
+      color:#fff;
+    }
+
+    .research-box h3 {
+      font-size:25px;
+      line-height:1.2;
+      margin:9px 0 12px;
+    }
+
+    .research-box p {
+      color:#d0e2e2;
+      font-size:13px;
+      max-width:680px;
+    }
+
+    .research-box .section-kicker { color:var(--mint); }
+
+    .research-side {
+      border-left:1px solid rgba(255,255,255,.25);
+      padding-left:25px;
+      color:#cce1df;
+      font-size:13px;
+    }
+
+    .research-side b {
+      display:block;
+      color:var(--mint);
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      margin-bottom:8px;
+    }
+
+    /* CONTACT */
+
+    .contact-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:30px;
+    }
+
+    .contact-card {
+      background:#fff;
+      border:1px solid var(--line);
+      padding:25px;
+      border-radius:14px;
+    }
+
+    .contact-card h3 { margin:0 0 8px; }
+
+    .contact-card p {
+      color:#657780;
+      font-size:13px;
+    }
+
+    .contact-links {
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .contact-links a {
+      padding:10px 14px;
+      border-radius:8px;
+      background:#e8f5f2;
+      color:#086e6b;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .contact-links a:hover { background:#d1efea; }
+
+    /* FOOTER */
+
+    .footer {
+      background:#051925;
+      color:#b4c7cd;
+      padding:24px 0;
+      font-size:11px;
+    }
+
+    .footer-row {
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .footer strong { color:#fff; }
+
+    /* RESPONSIVE DESIGN */
+
+    @media(max-width:900px) {
+      .navlinks { gap:14px; }
+      .project-grid,.gallery-grid { grid-template-columns:repeat(2,1fr); }
+      .skill-grid { grid-template-columns:repeat(2,1fr); }
+      .about-grid { gap:25px; }
+    }
+
+    @media(max-width:680px) {
+      .container { width:min(100% - 30px,1160px); }
+      .nav { min-height:68px; }
+      .brand { font-size:14px; }
+      .brand-mark { width:37px;height:37px; }
+      .menu { display:block; }
+
+      .navlinks {
+        display:none;
+        position:absolute;
+        left:0;
+        right:0;
+        top:68px;
+        background:#071c2b;
+        padding:16px 22px 22px;
+        flex-direction:column;
+        align-items:flex-start;
+        border-top:1px solid #29424d;
+      }
+
+      .navlinks.open { display:flex; }
+
+      .hero {
+        min-height:570px;
+        background-position:56% center;
+      }
+
+      .hero-content { padding:75px 0; }
+      .hero-lead { font-size:15px; }
+
+      .cap-grid { grid-template-columns:repeat(2,1fr); }
+      .cap { border-bottom:1px solid var(--line); }
+      .cap:nth-child(2n) { border-right:0; }
+      .cap:last-child { grid-column:1/-1; }
+
+      section { padding:62px 0; }
+
+      .about-grid,.research-box,.contact-grid {
+        grid-template-columns:1fr;
+      }
+
+      .project-grid,.gallery-grid { grid-template-columns:1fr; }
+      .project-image { height:220px; }
+      .gallery-image { height:250px; }
+
+      .skill-grid { grid-template-columns:1fr 1fr; }
+
+      .research-box { padding:26px; }
+
+      .research-side {
+        border-left:0;
+        border-top:1px solid rgba(255,255,255,.25);
+        padding:18px 0 0;
+      }
+
+      .facts { grid-template-columns:1fr 1fr; }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html { scroll-behavior:auto; }
+      * { transition:none!important; }
+    }
+  </style>
 </head>
+
 <body>
+
 <header class="topbar">
-<div class="container nav">
-<a class="brand" href="#home"><span class="brand-mark">⌖</span><span>Elizabeth Adongo<small>GIS · Geospatial Portfolio</small></span></a>
-<button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
-<nav class="navlinks" id="navLinks">
-<a href="#about">About</a><a href="#projects">Projects</a><a href="#gallery">Map Gallery</a><a href="#skills">Skills</a><a href="#research">Research</a><a href="#contact">Contact</a>
-<a class="nav-cta" href="https://github.com/elizadongo-gis" target="_blank" rel="noopener">GitHub ↗</a>
-</nav>
-</div>
+  <div class="container nav">
+    <a class="brand" href="#home">
+      <span class="brand-mark">⌖</span>
+      <span>Elizabeth Adongo<small>GIS · Geospatial Portfolio</small></span>
+    </a>
+
+    <button class="menu" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button>
+
+    <nav class="navlinks" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#gallery">Map Gallery</a>
+      <a href="#skills">Skills</a>
+      <a href="#research">Research</a>
+      <a href="#contact">Contact</a>
+      <a class="nav-cta" href="https://github.com/elizadongo-gis" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </div>
 </header>
+
 <main>
-<section class="hero" id="home">
-<div class="container"><div class="hero-content">
-<div class="eyebrow">Geographical & Earth Observation Systems</div>
-<h1>Mapping the world.<br><span>Understanding space.</span></h1>
-<p class="hero-lead">I am Elizabeth Adongo, a Geographical and Earth Observation Systems student at Kyambogo University, Uganda. I use geospatial tools to explore environmental challenges, analyse spatial patterns and communicate information through maps.</p>
-<div class="hero-tags"><span>GIS & Spatial Analysis</span><span>Cartography</span><span>GPS & Field Data</span><span>Environmental Mapping</span></div>
-<div class="actions">
-<a class="btn btn-primary" href="#projects">Explore my projects →</a>
-<a class="btn btn-outline" href="#contact">Get in touch</a>
-<a class="btn btn-outline" href="assets/Elizabeth_Adongo_Geospatial_Internship_CV.pdf" download>Download my CV ↓</a>
-</div>
-</div></div>
-</section>
-<div class="cap-strip"><div class="container cap-grid">
-<div class="cap"><b>⌖</b>GIS & Spatial Analysis</div><div class="cap"><b>◈</b>Cartography & Mapping</div><div class="cap"><b>⌁</b>GPS & Field Data</div><div class="cap"><b>▧</b>Environmental Applications</div><div class="cap"><b>◎</b>Geographical Research</div>
-</div></div>
-<section id="about"><div class="container about-grid">
-<div class="about-panel"><div class="eyebrow">About my work</div><strong>Space tells<br>a story.</strong><p>My portfolio brings together university projects, practical mapping exercises and developing research interests in GIS and Earth observation.</p></div>
-<div class="about-copy">
-<div class="section-kicker">Profile</div><h2 class="section-title">Turning geographic data into useful information.</h2>
-<p>I am a third-year Bachelor of Geographical and Earth Observation Systems student at Kyambogo University. My academic and practical work has covered terrain analysis, land-cover mapping, floodplain mapping, demographic analysis, GPS data collection and environmental risk assessment.</p>
-<p>I am interested in applying GIS and geospatial technologies to environmental management, spatial planning and evidence-based decision-making. This portfolio presents work I have completed as well as research that is still at proposal stage.</p>
-<div class="facts">
-<div class="fact"><b>Education</b>Bachelor of Geographical and Earth Observation Systems</div>
-<div class="fact"><b>Institution</b>Kyambogo University, Uganda</div>
-<div class="fact"><b>Focus areas</b>GIS, mapping and spatial analysis</div>
-<div class="fact"><b>Portfolio status</b>Academic and practical work</div>
-</div>
-</div>
-</div></section>
-<section class="projects" id="projects"><div class="container">
-<div class="section-head"><div class="section-kicker">Selected work</div><h2 class="section-title">GIS projects & practical work</h2><p class="section-intro">A selection of mapping and spatial analysis work completed through university projects and practical coursework.</p></div>
-<div class="project-grid">
-<article class="project-card"><div class="project-image"><img src="assets/dashboard-overview.png" alt="Kampala blue-green infrastructure GIS dashboard" loading="lazy"></div><div class="project-body"><div class="project-type">Featured project</div><h3>Cooling the City, Holding the Rains</h3><p>GIS-based planning of an integrated blue-green infrastructure network, combining environmental indicators and spatial prioritisation in Kampala.</p><div class="project-foot"><span>Kampala, Uganda</span><span class="status">Completed</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/kasese-terrain-map.jpeg" alt="Terrain analysis map for Kasese District" loading="lazy"></div><div class="project-body"><div class="project-type">Terrain analysis</div><h3>Terrain Analysis</h3><p>DEM-based terrain assessment involving elevation and slope analysis and interpretation of terrain characteristics.</p><div class="project-foot"><span>Kasese District</span><span class="status">University project</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/nabingoola-navigation-map.jpeg" alt="Nabingoola hybrid navigation map" loading="lazy"></div><div class="project-body"><div class="project-type">Navigation mapping</div><h3>Nabingoola Hybrid Navigation Map</h3><p>A practical mapping project focused on producing a hybrid navigation map for the study area.</p><div class="project-foot"><span>Nabingoola, Mubende</span><span class="status">University project</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/kiteezi-risk-analysis.png" alt="Kiteezi landfill environmental and disaster risk analysis map" loading="lazy"></div><div class="project-body"><div class="project-type">Disaster & environmental analysis</div><h3>Kiteezi Landfill Risk Analysis</h3><p>Spatial analysis of the landfill surroundings using ArcMap and satellite imagery to examine environmental and disaster-risk concerns.</p><div class="project-foot"><span>Kiteezi, Uganda</span><span class="status">University project</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/apac-flood-plain-map.png" alt="Apac District floodplain map" loading="lazy"></div><div class="project-body"><div class="project-type">Flood mapping</div><h3>Floodplain Mapping</h3><p>GIS practical work focused on mapping floodplain areas and representing flood-related spatial information.</p><div class="project-foot"><span>Apac District</span><span class="status">University project</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/apac-lulc-map.png" alt="Land use and land cover map for Apac District" loading="lazy"></div><div class="project-body"><div class="project-type">Land use and land cover</div><h3>Land Use/Land Cover Mapping</h3><p>A separate LULC mapping exercise focused on the spatial representation of land-use and land-cover patterns.</p><div class="project-foot"><span>Apac District</span><span class="status">University project</span></div></div></article>
-<article class="project-card"><div class="project-body"><div class="project-type">Land-cover classification</div><h3>Land-Cover Classification</h3><p>Satellite image interpretation and classification into six thematic land-cover classes.</p><div class="project-foot"><span>Akokoro, Apac District</span><span class="status">University project</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/ctf-gps-building-map.jpg" alt="GPS coordinate collection and building map for CTF at Kyambogo University" loading="lazy"></div><div class="project-body"><div class="project-type">GPS practical</div><h3>CTF Building Coordinate Mapping</h3><p>Collected coordinate information for the CTF building at Kyambogo University and mapped the building as part of Introduction to GPS.</p><div class="project-foot"><span>Kyambogo University</span><span class="status">Practical exercise</span></div></div></article>
-<article class="project-card"><div class="project-image"><img src="assets/uganda-dependency-ratio-and-sex-ratio-map.png" alt="Uganda dependency ratio and sex ratio maps" loading="lazy"></div><div class="project-body"><div class="project-type">Demographic analysis</div><h3>Uganda Sex Ratio & Dependency Ratio Mapping</h3><p>Thematic mapping of sex ratio and dependency ratio to examine demographic patterns across Uganda.</p><div class="project-foot"><span>Uganda</span><span class="status">Coursework</span></div></div></article>
-</div></div></section>
-<section class="gallery" id="gallery"><div class="container">
-<div class="section-head"><div class="section-kicker">Map collection</div><h2 class="section-title">Maps & cartographic outputs</h2><p class="section-intro">A visual collection of selected map outputs from GIS projects, university practicals and cartography coursework.</p></div>
-<div class="gallery-grid">
-<article class="gallery-item"><div class="gallery-image"><img src="assets/priority-map.png" alt="Kampala integrated blue-green infrastructure priority map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 01</div><h3>Kampala Priority Map</h3><p>Integrated blue-green infrastructure priority mapping.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/analysis-results.png" alt="Kampala GIS analysis results" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 02</div><h3>Kampala Analysis Results</h3><p>Spatial analysis outputs from the blue-green infrastructure project.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/dashboard-overview.png" alt="Kampala GIS project dashboard overview" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 03</div><h3>Kampala Project Dashboard</h3><p>Overview of the completed GIS decision-support dashboard.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/kasese-terrain-map.jpeg" alt="Kasese District terrain map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 04</div><h3>Kasese Terrain Map</h3><p>Terrain analysis and representation of physical landscape characteristics.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/kasese-natural-resource-map.jpeg" alt="Kasese District natural resource map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 05</div><h3>Kasese Natural Resource Map</h3><p>Cartographic representation of natural resources in Kasese District.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/nabingoola-navigation-map.jpeg" alt="Nabingoola hybrid navigation map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 06</div><h3>Nabingoola Navigation Map</h3><p>Hybrid navigation mapping for Nabingoola Parish.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/kiteezi-risk-analysis.png" alt="Kiteezi landfill risk analysis map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 07</div><h3>Kiteezi Risk Analysis</h3><p>GIS mapping of landfill surroundings and environmental risk concerns.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/apac-flood-plain-map.png" alt="Apac District floodplain map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 08</div><h3>Apac Floodplain Map</h3><p>Floodplain mapping output from the Apac District practical project.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/apac-lulc-map.png" alt="Apac District land use and land cover map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 09</div><h3>Apac LULC Map</h3><p>Land-use and land-cover mapping for Apac District.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/akokoro-water-catchment.jpeg" alt="Akokoro water catchment map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 10</div><h3>Akokoro Water Catchment Map</h3><p>Water catchment mapping output for the Akokoro area.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/apac-population-density-and-distribution-map.png" alt="Apac population density and distribution map" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 11</div><h3>Apac Population Maps</h3><p>Population density and population distribution mapping.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/uganda-dependency-ratio-and-sex-ratio-map.png" alt="Uganda dependency ratio and sex ratio maps" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 12</div><h3>Uganda Demographic Maps</h3><p>Dependency ratio and sex ratio thematic maps.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/cartography-map-extract.jpeg" alt="Cartography coursework map extract" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 13</div><h3>Cartographic Map Extract</h3><p>Map extract prepared for Cartography coursework.</p></div></article>
-<article class="gallery-item"><div class="gallery-image"><img src="assets/ctf-gps-building-map.jpg" alt="CTF building GPS mapping output" loading="lazy"></div><div class="gallery-caption"><div class="num">MAP 14</div><h3>CTF Building GPS Map</h3><p>Building coordinate collection and mapping practical.</p></div></article>
-</div>
-<div class="note">The gallery displays the supplied map images. The Murchison Falls–Albert Delta wetland research is still at proposal stage and is therefore not presented as a completed analytical map.</div>
-</div></section>
-<section class="skills" id="skills"><div class="container">
-<div class="section-head"><div class="section-kicker">Technical toolkit</div><h2 class="section-title">Tools & working areas</h2><p class="section-intro">Tools and platforms used in practical coursework and project workflows. The list describes experience, not a claim of expert-level proficiency.</p></div>
-<div class="skill-grid">
-<div class="skill"><b>GIS software</b><span>QGIS · ArcGIS Desktop / ArcMap</span></div>
-<div class="skill"><b>Spatial databases</b><span>PostgreSQL · PostGIS</span></div>
-<div class="skill"><b>Web dashboard work</b><span>Streamlit</span></div>
-<div class="skill"><b>GPS & field data</b><span>GPS data collection · QField</span></div>
-<div class="skill"><b>Mobile data collection</b><span>KoboToolbox</span></div>
-<div class="skill"><b>Geospatial analysis</b><span>Terrain, overlay and spatial analysis workflows</span></div>
-<div class="skill"><b>Remote sensing concepts</b><span>Satellite imagery interpretation and land-cover classification</span></div>
-<div class="skill"><b>Cartography</b><span>Thematic mapping, map layout and visual communication</span></div>
-</div>
-<div class="tools-line"><strong>Note:</strong> Web GIS mapping is not listed as a completed portfolio project because supporting project evidence has not been confirmed.</div>
-</div></section>
-<section class="research" id="research"><div class="container">
-<div class="research-box">
-<div><div class="section-kicker">Research proposal · In progress</div><h3>Mapping Wetland Degradation Severity and Its Spatial Relationship to Anthropogenic Pressures</h3><p>Proposed research focusing on wetland condition and human pressures within the Murchison Falls–Albert Delta Ramsar Site, Uganda, over the 2015–2025 period. The planned analysis considers vegetation condition, water extent, land cover and the spatial relationship with selected anthropogenic pressures.</p></div>
-<div class="research-side"><b>Study area</b>Murchison Falls–Albert Delta Ramsar Site, Uganda<br><br><b>Research status</b>Proposal stage — proposed outputs are not presented as completed maps.</div>
-</div></div></section>
-<section id="contact"><div class="container">
-<div class="section-head"><div class="section-kicker">Connect</div><h2 class="section-title">Contact & professional links</h2><p class="section-intro">For internship opportunities, professional enquiries and collaboration on geospatial work, you can reach me through the contact details below.</p></div>
-<div class="contact-grid">
-<div class="contact-card">
-<h3>Get in touch</h3>
-<p>For internship placements, professional enquiries and geospatial collaboration:</p>
-<p><strong>Phone:</strong><br><a href="tel:+256775625349">+256 775 625 349</a></p>
-<p><strong>Email:</strong><br><a href="mailto:elizabeth.adongo.gis@gmail.com">elizabeth.adongo.gis@gmail.com</a></p>
-<div class="contact-links"><a href="tel:+256775625349">Call me</a><a href="mailto:elizabeth.adongo.gis@gmail.com">Send an email</a></div>
-</div>
-<div class="contact-card">
-<h3>CV & professional profile</h3>
-<p>View my geospatial projects and professional updates, or download my internship CV.</p>
-<div class="contact-links">
-<a href="assets/Elizabeth_Adongo_Geospatial_Internship_CV.pdf" download>Download CV ↓</a>
-<a href="https://github.com/elizadongo-gis" target="_blank" rel="noopener">GitHub profile ↗</a>
-</div>
-</div>
-</div>
-</div></section>
+
+  <!-- HERO SECTION -->
+
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="eyebrow">Geographical & Earth Observation Systems</div>
+
+        <h1>Mapping the world.<br><span>Understanding space.</span></h1>
+
+        <p class="hero-lead">
+          I am Elizabeth Adongo, a Geographical and Earth Observation Systems student at Kyambogo University, Uganda. I use geospatial tools to explore environmental challenges, analyse spatial patterns and communicate information through maps.
+        </p>
+
+        <div class="hero-tags">
+          <span>GIS & Spatial Analysis</span>
+          <span>Cartography</span>
+          <span>GPS & Field Data</span>
+          <span>Environmental Mapping</span>
+        </div>
+
+        <div class="actions">
+          <a class="btn btn-primary" href="#projects">Explore my projects →</a>
+          <a class="btn btn-outline" href="#contact">Get in touch</a>
+          <a class="btn btn-outline" href="https://cooling-the-city-holding-the-rains-adong0.streamlit.app" target="_blank" rel="noopener">Live Dashboard ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAPABILITIES -->
+
+  <div class="cap-strip">
+    <div class="container cap-grid">
+      <div class="cap"><b>⌖</b>GIS & Spatial Analysis</div>
+      <div class="cap"><b>◈</b>Cartography & Mapping</div>
+      <div class="cap"><b>⌁</b>GPS & Field Data</div>
+      <div class="cap"><b>▧</b>Environmental Applications</div>
+      <div class="cap"><b>◎</b>Geographical Research</div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+    <div class="container about-grid">
+
+      <div class="about-panel">
+        <div class="eyebrow">About my work</div>
+        <strong>Space tells<br>a story.</strong>
+        <p>My portfolio brings together university projects, practical mapping exercises and developing research interests in GIS and Earth observation.</p>
+      </div>
+
+      <div class="about-copy">
+        <div class="section-kicker">Profile</div>
+        <h2 class="section-title">Turning geographic data into useful information.</h2>
+
+        <p>I am a third-year Bachelor of Geographical and Earth Observation Systems student at Kyambogo University. My academic and practical work has covered terrain analysis, land-cover mapping, floodplain mapping, demographic analysis, GPS data collection and environmental risk assessment.</p>
+
+        <p>I am interested in applying GIS and geospatial technologies to environmental management, spatial planning and evidence-based decision-making. This portfolio presents work I have completed as well as research that is still at proposal stage.</p>
+
+        <div class="facts">
+          <div class="fact"><b>Education</b>Bachelor of Geographical and Earth Observation Systems</div>
+          <div class="fact"><b>Institution</b>Kyambogo University, Uganda</div>
+          <div class="fact"><b>Focus areas</b>GIS, mapping and spatial analysis</div>
+          <div class="fact"><b>Portfolio status</b>Academic and practical work</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+
+  <section class="projects" id="projects">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">Selected work</div>
+        <h2 class="section-title">GIS projects & practical work</h2>
+        <p class="section-intro">
+          A selection of mapping and spatial analysis work completed through university projects and practical coursework.
+        </p>
+      </div>
+
+      <div class="project-grid">
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/dashboard-overview.png" alt="Kampala blue-green infrastructure GIS dashboard" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Featured project</div>
+            <h3>Cooling the City, Holding the Rains</h3>
+            <p>GIS-based planning of an integrated blue-green infrastructure network, combining environmental indicators and spatial prioritisation in Kampala.</p>
+            <a class="dashboard-link" href="https://cooling-the-city-holding-the-rains-adong0.streamlit.app" target="_blank" rel="noopener">View Live Dashboard ↗</a>
+            <div class="project-foot"><span>Kampala, Uganda</span><span class="status">Completed</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/kasese-terrain-map.jpeg" alt="Terrain analysis map for Kasese District" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Terrain analysis</div>
+            <h3>Terrain Analysis</h3>
+            <p>DEM-based terrain assessment involving elevation and slope analysis and interpretation of terrain characteristics.</p>
+            <div class="project-foot"><span>Kasese District</span><span class="status">University project</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/nabingoola-navigation-map.jpeg" alt="Nabingoola hybrid navigation map" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Navigation mapping</div>
+            <h3>Nabingoola Hybrid Navigation Map</h3>
+            <p>A practical mapping project focused on producing a hybrid navigation map for the study area.</p>
+            <div class="project-foot"><span>Nabingoola, Mubende</span><span class="status">University project</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/kiteezi-risk-analysis.png" alt="Kiteezi landfill environmental and disaster risk analysis map" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Disaster & environmental analysis</div>
+            <h3>Kiteezi Landfill Risk Analysis</h3>
+            <p>Spatial analysis of the landfill surroundings using ArcMap and satellite imagery to examine environmental and disaster-risk concerns.</p>
+            <div class="project-foot"><span>Kiteezi, Uganda</span><span class="status">University project</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/apac-flood-plain-map.png" alt="Apac District floodplain map" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Flood mapping</div>
+            <h3>Floodplain Mapping</h3>
+            <p>GIS practical work focused on mapping floodplain areas and representing flood-related spatial information.</p>
+            <div class="project-foot"><span>Apac District</span><span class="status">University project</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/apac-lulc-map.png" alt="Land use and land cover map for Apac District" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Land use and land cover</div>
+            <h3>Land Use/Land Cover Mapping</h3>
+            <p>A separate LULC mapping exercise focused on the spatial representation of land-use and land-cover patterns.</p>
+            <div class="project-foot"><span>Apac District</span><span class="status">University project</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-body">
+            <div class="project-type">Land-cover classification</div>
+            <h3>Land-Cover Classification</h3>
+            <p>Satellite image interpretation and classification into six thematic land-cover classes.</p>
+            <div class="project-foot"><span>Akokoro, Apac District</span><span class="status">University project</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/ctf-gps-building-map.jpg" alt="GPS coordinate collection and building map for CTF at Kyambogo University" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">GPS practical</div>
+            <h3>CTF Building Coordinate Mapping</h3>
+            <p>Collected coordinate information for the CTF building at Kyambogo University and mapped the building as part of Introduction to GPS.</p>
+            <div class="project-foot"><span>Kyambogo University</span><span class="status">Practical exercise</span></div>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image">
+            <img src="assets/uganda-dependency-ratio-and-sex-ratio-map.png" alt="Uganda dependency ratio and sex ratio maps" loading="lazy">
+          </div>
+          <div class="project-body">
+            <div class="project-type">Demographic analysis</div>
+            <h3>Uganda Sex Ratio & Dependency Ratio Mapping</h3>
+            <p>Thematic mapping of sex ratio and dependency ratio to examine demographic patterns across Uganda.</p>
+            <div class="project-foot"><span>Uganda</span><span class="status">Coursework</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP GALLERY -->
+
+  <section class="gallery" id="gallery">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">Map collection</div>
+        <h2 class="section-title">Maps & cartographic outputs</h2>
+        <p class="section-intro">
+          A visual collection of selected map outputs from GIS projects, university practicals and cartography coursework.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/priority-map.png" alt="Kampala integrated blue-green infrastructure priority map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 01</div>
+            <h3>Kampala Priority Map</h3>
+            <p>Integrated blue-green infrastructure priority mapping.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/analysis-results.png" alt="Kampala GIS analysis results" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 02</div>
+            <h3>Kampala Analysis Results</h3>
+            <p>Spatial analysis outputs from the blue-green infrastructure project.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/dashboard-overview.png" alt="Kampala GIS project dashboard overview" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 03</div>
+            <h3>Kampala Project Dashboard</h3>
+            <p>Overview of the completed GIS decision-support dashboard.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/kasese-terrain-map.jpeg" alt="Kasese District terrain map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 04</div>
+            <h3>Kasese Terrain Map</h3>
+            <p>Terrain analysis and representation of physical landscape characteristics.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/kasese-natural-resource-map.jpeg" alt="Kasese District natural resource map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 05</div>
+            <h3>Kasese Natural Resource Map</h3>
+            <p>Cartographic representation of natural resources in Kasese District.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/nabingoola-navigation-map.jpeg" alt="Nabingoola hybrid navigation map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 06</div>
+            <h3>Nabingoola Navigation Map</h3>
+            <p>Hybrid navigation mapping for Nabingoola Parish.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/kiteezi-risk-analysis.png" alt="Kiteezi landfill risk analysis map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 07</div>
+            <h3>Kiteezi Risk Analysis</h3>
+            <p>GIS mapping of landfill surroundings and environmental risk concerns.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/apac-flood-plain-map.png" alt="Apac District floodplain map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 08</div>
+            <h3>Apac Floodplain Map</h3>
+            <p>Floodplain mapping output from the Apac District practical project.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/apac-lulc-map.png" alt="Apac District land use and land cover map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 09</div>
+            <h3>Apac LULC Map</h3>
+            <p>Land-use and land-cover mapping for Apac District.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/akokoro-water-catchment.jpeg" alt="Akokoro water catchment map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 10</div>
+            <h3>Akokoro Water Catchment Map</h3>
+            <p>Water catchment mapping output for the Akokoro area.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/apac-population-density-and-distribution-map.png" alt="Apac population density and distribution map" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 11</div>
+            <h3>Apac Population Maps</h3>
+            <p>Population density and population distribution mapping.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/uganda-dependency-ratio-and-sex-ratio-map.png" alt="Uganda dependency ratio and sex ratio maps" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 12</div>
+            <h3>Uganda Demographic Maps</h3>
+            <p>Dependency ratio and sex ratio thematic maps.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/cartography-map-extract.jpeg" alt="Cartography coursework map extract" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 13</div>
+            <h3>Cartographic Map Extract</h3>
+            <p>Map extract prepared for Cartography coursework.</p>
+          </div>
+        </article>
+
+        <article class="gallery-item">
+          <div class="gallery-image">
+            <img src="assets/ctf-gps-building-map.jpg" alt="CTF building GPS mapping output" loading="lazy">
+          </div>
+          <div class="gallery-caption">
+            <div class="num">MAP 14</div>
+            <h3>CTF Building GPS Map</h3>
+            <p>Building coordinate collection and mapping practical.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <div class="note">
+        The gallery displays the supplied map images. The Murchison Falls–Albert Delta wetland research is still at proposal stage and is therefore not presented as a completed analytical map.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+
+  <section class="skills" id="skills">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">Technical toolkit</div>
+        <h2 class="section-title">Tools & working areas</h2>
+        <p class="section-intro">
+          Tools and platforms used in practical coursework and project workflows. The list describes experience, not a claim of expert-level proficiency.
+        </p>
+      </div>
+
+      <div class="skill-grid">
+        <div class="skill"><b>GIS software</b><span>QGIS · ArcGIS Desktop / ArcMap</span></div>
+        <div class="skill"><b>Spatial databases</b><span>PostgreSQL · PostGIS</span></div>
+        <div class="skill"><b>Web dashboard work</b><span>Streamlit</span></div>
+        <div class="skill"><b>GPS & field data</b><span>GPS data collection · QField</span></div>
+        <div class="skill"><b>Mobile data collection</b><span>KoboToolbox</span></div>
+        <div class="skill"><b>Geospatial analysis</b><span>Terrain, overlay and spatial analysis workflows</span></div>
+        <div class="skill"><b>Remote sensing concepts</b><span>Satellite imagery interpretation and land-cover classification</span></div>
+        <div class="skill"><b>Cartography</b><span>Thematic mapping, map layout and visual communication</span></div>
+      </div>
+
+      <div class="tools-line">
+        <strong>Note:</strong> Web GIS mapping is not listed as a completed portfolio project because supporting project evidence has not been confirmed.
+      </div>
+
+    </div>
+  </section>
+
+  <!-- RESEARCH -->
+
+  <section class="research" id="research">
+    <div class="container">
+
+      <div class="research-box">
+
+        <div>
+          <div class="section-kicker">Research proposal · In progress</div>
+
+          <h3>Mapping Wetland Degradation Severity and Its Spatial Relationship to Anthropogenic Pressures</h3>
+
+          <p>
+            Proposed research focusing on wetland condition and human pressures within the Murchison Falls–Albert Delta Ramsar Site, Uganda, over the 2015–2025 period. The planned analysis considers vegetation condition, water extent, land cover and the spatial relationship with selected anthropogenic pressures.
+          </p>
+        </div>
+
+        <div class="research-side">
+          <b>Study area</b>
+          Murchison Falls–Albert Delta Ramsar Site, Uganda
+
+          <br><br>
+
+          <b>Research status</b>
+          Proposal stage — proposed outputs are not presented as completed maps.
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+
+  <section id="contact">
+    <div class="container">
+
+      <div class="section-head">
+        <div class="section-kicker">Connect</div>
+        <h2 class="section-title">Contact & professional links</h2>
+        <p class="section-intro">
+          For opportunities, collaboration and discussion about geospatial work, feel free to contact me or explore my project dashboard and GitHub profile.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+
+        <div class="contact-card">
+          <h3>Explore my work</h3>
+          <p>View my completed GIS dashboard, code and project updates through the links below.</p>
+          <div class="contact-links">
+            <a href="https://github.com/elizadongo-gis" target="_blank" rel="noopener">GitHub profile ↗</a>
+            <a href="https://cooling-the-city-holding-the-rains-adong0.streamlit.app" target="_blank" rel="noopener">Live GIS Dashboard ↗</a>
+          </div>
+        </div>
+
+        <div class="contact-card">
+          <h3>Professional contact</h3>
+          <p>Email: elizabeth.adongo.gis@gmail.com</p>
+          <p>Phone: +256 775 625 349</p>
+          <div class="contact-links">
+            <a href="mailto:elizabeth.adongo.gis@gmail.com">Send an Email ↗</a>
+            <a href="tel:+256775625349">Call Me ↗</a>
+            <a href="assets/Elizabeth_Adongo_Geospatial_Internship_CV.pdf" target="_blank" rel="noopener">View My CV ↗</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer class="footer"><div class="container footer-row">
-<span>© <span id="year"></span> <strong>Elizabeth Adongo</strong> · GIS & Geospatial Portfolio</span>
-<span>Map · Analyse · Understand</span>
-</div></footer>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <div class="container footer-row">
+    <span>© <span id="year"></span> <strong>Elizabeth Adongo</strong> · GIS & Geospatial Portfolio</span>
+    <span>Map · Analyse · Understand</span>
+  </div>
+</footer>
+
 <script>
-const menuBtn=document.getElementById('menuBtn');
-const navLinks=document.getElementById('navLinks');
-if(menuBtn&&navLinks){
-menuBtn.addEventListener('click',()=>{
-const open=navLinks.classList.toggle('open');
-menuBtn.setAttribute('aria-expanded',String(open));
-});
-navLinks.querySelectorAll('a').forEach(link=>{
-link.addEventListener('click',()=>{
-navLinks.classList.remove('open');
-menuBtn.setAttribute('aria-expanded','false');
-});
-});
-}
-const imageExtensions=['png','jpg','jpeg','webp'];
-document.querySelectorAll('img[src^="assets/"]').forEach(img=>{
-const originalPath=img.getAttribute('src');
-const lastDot=originalPath.lastIndexOf('.');
-if(lastDot===-1)return;
-const baseName=originalPath.substring(0,lastDot);
-const originalExtension=originalPath.substring(lastDot+1).toLowerCase();
-const extensions=[originalExtension,...imageExtensions.filter(ext=>ext!==originalExtension)];
-let nextIndex=1;
-function tryNextImage(){
-if(nextIndex<extensions.length){
-img.src=baseName+'.'+extensions[nextIndex];
-nextIndex++;
-}else{
-img.classList.add('image-not-found');
-img.alt='Image file could not be found: '+baseName;
-}
-}
-img.addEventListener('error',tryNextImage);
-if(img.complete&&img.naturalWidth===0)tryNextImage();
-});
-const yearElement=document.getElementById('year');
-if(yearElement)yearElement.textContent=new Date().getFullYear();
+  // MOBILE NAVIGATION
+
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+
+  if (menuBtn && navLinks) {
+    menuBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+  }
+
+  // IMAGE EXTENSION FALLBACK
+  // If the image filename does not exist, try other common extensions.
+
+  const imageExtensions = ['png', 'jpg', 'jpeg', 'webp'];
+
+  document.querySelectorAll('img[src^="assets/"]').forEach(img => {
+    const originalPath = img.getAttribute('src');
+    const lastDot = originalPath.lastIndexOf('.');
+
+    if (lastDot === -1) return;
+
+    const baseName = originalPath.substring(0, lastDot);
+    const originalExtension = originalPath.substring(lastDot + 1).toLowerCase();
+
+    const extensions = [
+      originalExtension,
+      ...imageExtensions.filter(ext => ext !== originalExtension)
+    ];
+
+    let nextIndex = 1;
+
+    function tryNextImage() {
+      if (nextIndex < extensions.length) {
+        img.src = baseName + '.' + extensions[nextIndex];
+        nextIndex++;
+      } else {
+        img.classList.add('image-not-found');
+        img.alt = 'Image file could not be found: ' + baseName;
+      }
+    }
+
+    img.addEventListener('error', tryNextImage);
+
+    if (img.complete && img.naturalWidth === 0) {
+      tryNextImage();
+    }
+  });
+
+  // FOOTER YEAR
+
+  const yearElement = document.getElementById('year');
+
+  if (yearElement) {
+    yearElement.textContent = new Date().getFullYear();
+  }
 </script>
+
 </body>
 </html>
